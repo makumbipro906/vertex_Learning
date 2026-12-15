@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Vertex Design System",
-  description: "Vertex unified design language",
+  title: "Vertex",
+  description: "Intelligent learning",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
