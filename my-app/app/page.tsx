@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
-import { Suspense } from "react";
+import { Show, SignInButton, UserButton } from "@clerk/nextjs";
+import { Suspense, type ReactNode } from "react";
 import { getCourses } from "@/lib/sanity/data";
-import type { CourseSummary, SanityImage } from "@/lib/sanity/types";
+import { CourseCard } from "@/components/course-card";
+import type { CourseSummary } from "@/lib/sanity/types";
 
 function Icon({
   name,
@@ -60,45 +61,69 @@ function Logo() {
   );
 }
 
-function imageUrl(image: SanityImage) {
-  return image?.asset?.url ?? null;
-}
-
-function CourseIcon({ course }: { course: CourseSummary }) {
-  const title = course.title.toLowerCase();
-  if (title.includes("docker")) {
-    return (
-      <svg className="docker-logo" viewBox="0 0 88 64" aria-hidden="true">
-        <path d="M5 36c5 14 16 21 31 21 20 0 32-9 38-25h-9c-1-7-5-12-12-15 1 7-2 12-7 15H5Z" fill="#48a8d8" stroke="#111" strokeWidth="2" />
-        <g fill="#48a8d8" stroke="#111" strokeWidth="1.5">
-          <rect x="13" y="26" width="8" height="8" /><rect x="23" y="26" width="8" height="8" />
-          <rect x="33" y="26" width="8" height="8" /><rect x="43" y="26" width="8" height="8" />
-          <rect x="23" y="16" width="8" height="8" /><rect x="33" y="16" width="8" height="8" />
-          <rect x="43" y="16" width="8" height="8" /><rect x="33" y="6" width="8" height="8" />
-        </g>
-        <path d="M77 30c4 0 7 3 7 7" fill="none" stroke="#111" strokeWidth="2" />
-      </svg>
-    );
-  }
-  if (title.includes("typescript")) {
-    return <span className="ts-logo">TS</span>;
-  }
-  if (title.includes("next")) {
-    return <span className="next-logo">N</span>;
-  }
-  return <span className="category-logo">{course.category?.title?.charAt(0) ?? "V"}</span>;
-}
-
-export default async function Home() {
-  let courses: CourseSummary[] = [];
-  let dataError: string | null = null;
-
+async function FeaturedCourses() {
+  let courses: CourseSummary[];
   try {
     courses = await getCourses();
   } catch (error) {
-    dataError = error instanceof Error ? error.message : "Sanity content is unavailable.";
+    const message = error instanceof Error ? error.message : "Sanity content is unavailable.";
+    return (
+      <CoursesSection>
+        <div className="content-state" role="alert">
+          <strong>Courses could not be loaded.</strong>
+          <p>{message}</p>
+        </div>
+      </CoursesSection>
+    );
   }
 
+  if (courses.length === 0) {
+    return (
+      <CoursesSection>
+        <div className="content-state">
+          <strong>No courses have been published yet.</strong>
+          <p>Seeded documents will appear here after the web app is connected to the private dataset.</p>
+        </div>
+      </CoursesSection>
+    );
+  }
+
+  return (
+    <CoursesSection>
+      <div className="course-grid">
+        {courses.slice(0, 3).map((course) => <CourseCard course={course} key={course._id} />)}
+      </div>
+    </CoursesSection>
+  );
+}
+
+function CoursesSection({ children }: { children: ReactNode }) {
+  return (
+    <section className="courses-section" id="courses">
+      <div className="courses-heading">
+        <h2>All Courses</h2>
+        <Link href="/courses">
+          View all courses
+          <Icon name="arrow" size={17} />
+        </Link>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function CoursesLoading() {
+  return (
+    <CoursesSection>
+      <div className="content-state" role="status" aria-live="polite">
+        <strong>Loading courses</strong>
+        <p>Connecting to the Vertex learning library.</p>
+      </div>
+    </CoursesSection>
+  );
+}
+
+export default function Home() {
   return (
     <main className="home">
       <header className="topbar">
@@ -116,11 +141,13 @@ export default async function Home() {
           <Suspense fallback={<div className="auth-loading" aria-label="Loading account" />}>
             <Show when="signed-out">
               <SignInButton mode="modal">
-                <button className="auth-button sign-in-button" type="button">Sign in</button>
+                <button className="account-avatar" type="button" aria-label="Sign in">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="3.2" />
+                    <path d="M5.5 20c.5-3.5 2.8-5.3 6.5-5.3s6 1.8 6.5 5.3" />
+                  </svg>
+                </button>
               </SignInButton>
-              <SignUpButton mode="modal">
-                <button className="auth-button sign-up-button" type="button">Sign up</button>
-              </SignUpButton>
             </Show>
             <Show when="signed-in">
               <UserButton />
@@ -145,66 +172,22 @@ export default async function Home() {
           Explore Courses
           <Icon name="arrow" size={22} />
         </Link>
+        <form className="learning-search" role="search" action="/search">
+          <Icon name="search" size={30} />
+          <input
+            name="q"
+            aria-label="Ask about your learning"
+            placeholder="Ask anything about your learning..."
+          />
+          <button type="submit" aria-label="Search">
+            <span>⌘</span> K
+          </button>
+        </form>
       </section>
 
-      <form className="learning-search" role="search" action="/search">
-        <Icon name="search" size={30} />
-        <input
-          name="q"
-          aria-label="Ask about your learning"
-          placeholder="Ask anything about your learning..."
-        />
-        <button type="submit" aria-label="Search shortcut">
-          <span>⌘</span> K
-        </button>
-      </form>
-
-      <section className="courses-section" id="courses">
-        <div className="courses-heading">
-          <h2>All Courses</h2>
-          <Link href="#courses">
-            View all courses
-            <Icon name="arrow" size={17} />
-          </Link>
-        </div>
-
-        {dataError ? (
-          <div className="content-state">
-            <strong>Sanity content is not configured for the web app.</strong>
-            <p>{dataError}</p>
-          </div>
-        ) : courses.length === 0 ? (
-          <div className="content-state">
-            <strong>No courses have been published yet.</strong>
-            <p>Seeded documents will appear here after the web app is connected to the private dataset.</p>
-          </div>
-        ) : (
-          <div className="course-grid">
-            {courses.map((course) => {
-              const coverUrl = imageUrl(course.coverImage);
-              return (
-                <Link className="course-card" href={`/courses/${course.slug}`} key={course._id}>
-                  <div className="course-icon" aria-hidden="true">
-                    {coverUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={coverUrl} alt="" className="course-cover" />
-                    ) : (
-                      <CourseIcon course={course} />
-                    )}
-                  </div>
-                  <h3>{course.title}</h3>
-                  <p>{course.summary || "A practical course from the Vertex learning library."}</p>
-                  <div className="course-meta">
-                    <span className="level">{course.level}</span>
-                    <span className="duration">{course.studentCount?.toLocaleString() ?? "0"} learners</span>
-                    <span className="modules">{course.moduleCount} modules</span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        )}
-      </section>
+      <Suspense fallback={<CoursesLoading />}>
+        <FeaturedCourses />
+      </Suspense>
 
       <section className="new-courses">
         <div className="new-courses-copy">

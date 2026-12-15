@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { getInstructorBySlug } from "@/lib/sanity/data";
 
-export default async function InstructorPage({
-  params,
-}: {
+type InstructorPageProps = {
   params: Promise<{ slug: string }>;
-}) {
+};
+
+async function InstructorContent({params}: InstructorPageProps) {
   const { slug } = await params;
   const instructor = await getInstructorBySlug(slug);
   if (!instructor) notFound();
@@ -21,7 +22,7 @@ export default async function InstructorPage({
   }).filter(Boolean) ?? [];
 
   return (
-    <main className="detail-page">
+    <>
       <Link className="back-link" href="/">Back to courses</Link>
       <header className="instructor-header">
         {photoUrl ? (
@@ -45,6 +46,16 @@ export default async function InstructorPage({
           </div>
         </section>
       ) : null}
+    </>
+  );
+}
+
+export default function InstructorPage(props: InstructorPageProps) {
+  return (
+    <main className="detail-page">
+      <Suspense fallback={<div className="route-state" role="status">Loading instructor...</div>}>
+        <InstructorContent {...props} />
+      </Suspense>
     </main>
   );
 }

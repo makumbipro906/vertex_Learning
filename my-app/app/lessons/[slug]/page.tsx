@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { getLessonBySlug } from "@/lib/sanity/data";
+
+type LessonPageProps = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ start?: string }>;
+};
 
 function getEmbed(videoUrl: string, startSeconds = 0) {
   try {
@@ -33,13 +39,10 @@ function portableTextToText(blocks: NonNullable<Awaited<ReturnType<typeof getLes
   });
 }
 
-export default async function LessonPage({
+async function LessonContent({
   params,
   searchParams,
-}: {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<{ start?: string }>;
-}) {
+}: LessonPageProps) {
   const [{ slug }, search] = await Promise.all([params, searchParams]);
   const lesson = await getLessonBySlug(slug);
   if (!lesson) notFound();
@@ -51,7 +54,7 @@ export default async function LessonPage({
   const courseModule = course?.modules.find((module) => module.lessonIds.includes(lesson._id));
 
   return (
-    <main className="detail-page lesson-page">
+    <>
       <Link className="back-link" href={course ? `/courses/${course.slug}` : "/"}>{course ? `Back to ${course.title}` : "Back to courses"}</Link>
       <header className="lesson-heading">
         {courseModule ? <span>{courseModule.title}</span> : null}
@@ -101,6 +104,16 @@ export default async function LessonPage({
           ) : null}
         </aside>
       </div>
+    </>
+  );
+}
+
+export default function LessonPage(props: LessonPageProps) {
+  return (
+    <main className="detail-page lesson-page">
+      <Suspense fallback={<div className="route-state" role="status">Loading lesson...</div>}>
+        <LessonContent {...props} />
+      </Suspense>
     </main>
   );
 }

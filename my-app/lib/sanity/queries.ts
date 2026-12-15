@@ -23,6 +23,7 @@ const courseSummaryFields = /* groq */ `
   "isPopular": coalesce(isPopular, popular, false),
   studentCount,
   "moduleCount": count(coalesce(modules, [])),
+  "durationSeconds": math::sum(modules[].lessons[]->duration),
   "instructor": instructor->{
     _id,
     name,
@@ -61,6 +62,10 @@ export const COURSE_BY_SLUG_QUERY = defineQuery(/* groq */ `
       }
     }
   }
+`)
+
+export const COURSE_BY_ID_QUERY = defineQuery(/* groq */ `
+  *[_type == "course" && _id == $courseId][0]{_id}
 `)
 
 export const LESSON_BY_SLUG_QUERY = defineQuery(/* groq */ `

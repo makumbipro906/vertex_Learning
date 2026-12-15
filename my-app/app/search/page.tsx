@@ -1,11 +1,12 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { getLessonsForSearch } from "@/lib/sanity/data";
 
-export default async function SearchPage({
-  searchParams,
-}: {
+type SearchPageProps = {
   searchParams: Promise<{ q?: string }>;
-}) {
+};
+
+async function SearchResults({searchParams}: SearchPageProps) {
   const { q = "" } = await searchParams;
   const query = q.trim();
   const lessons = query ? await getLessonsForSearch() : [];
@@ -21,8 +22,7 @@ export default async function SearchPage({
   });
 
   return (
-    <main className="detail-page search-page">
-      <Link className="back-link" href="/">Back to courses</Link>
+    <>
       <header className="search-heading">
         <span className="detail-eyebrow">Search</span>
         <h1>{query ? `Results for "${query}"` : "Search your learning"}</h1>
@@ -57,6 +57,17 @@ export default async function SearchPage({
           <button type="submit">Search</button>
         </form>
       )}
+    </>
+  );
+}
+
+export default function SearchPage(props: SearchPageProps) {
+  return (
+    <main className="detail-page search-page">
+      <Link className="back-link" href="/">Back to courses</Link>
+      <Suspense fallback={<div className="route-state" role="status">Loading search results...</div>}>
+        <SearchResults {...props} />
+      </Suspense>
     </main>
   );
 }

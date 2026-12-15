@@ -27,6 +27,7 @@ export type CourseSummary = {
   isPopular: boolean
   studentCount: number | null
   moduleCount: number
+  durationSeconds: number
   instructor: {
     _id: string
     name: string
