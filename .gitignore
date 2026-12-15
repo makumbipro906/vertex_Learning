@@ -7,6 +7,8 @@
 
 # Environment and local files
 .env*
+!/my-app/.env.example
+!/y/.env.example
 *.pem
 *.tsbuildinfo
 
