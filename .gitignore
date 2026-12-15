@@ -1,0 +1,15 @@
+# Build output and dependencies
+**/node_modules/
+**/.next/
+**/out/
+**/dist/
+**/coverage/
+
+# Environment and local files
+.env*
+*.pem
+*.tsbuildinfo
+
+# Editor and OS metadata
+.idea/
+.DS_Store
