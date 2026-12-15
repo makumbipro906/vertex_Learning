@@ -427,6 +427,16 @@ input {
 .wave i:nth-child(15) { height: 74%; clip-path: polygon(0 30%, 100% 30%, 100% 100%, 0 100%); }
 .wave i:nth-child(16) { height: 94%; clip-path: polygon(0 12%, 100% 12%, 100% 100%, 0 100%); }
 
+@media (min-width: 1440px) {
+  .topbar {
+    padding-inline: 72px;
+  }
+
+  .courses-section {
+    padding-inline: 96px;
+  }
+}
+
 @media (max-width: 900px) and (min-width: 761px) {
   .topbar {
     padding-inline: 32px;
@@ -559,5 +569,212 @@ input {
 
   .wave {
     height: 174px;
+  }
+}
+
+@media (max-width: 360px) {
+  .topbar {
+    height: 72px;
+    padding-inline: 12px;
+  }
+
+  .brand {
+    gap: 6px;
+    font-size: 18px;
+  }
+
+  .brand svg {
+    width: 26px;
+    height: 30px;
+  }
+
+  .nav {
+    gap: 0;
+  }
+
+  .nav-actions {
+    gap: 4px;
+  }
+
+  .bell-button {
+    width: 34px;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero {
+    height: auto;
+    min-height: 360px;
+    padding: 36px 12px 40px;
+  }
+
+  .eyebrow {
+    height: 34px;
+    max-width: calc(100vw - 24px);
+    padding-inline: 12px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .hero h1 {
+    margin: 22px 0 18px;
+    font-size: clamp(30px, 11vw, 39px);
+    line-height: 1.02;
+    letter-spacing: -1.8px;
+  }
+
+  .hero p {
+    max-width: 320px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .explore-button {
+    height: 48px;
+    margin-top: 28px;
+    padding-inline: 18px;
+    font-size: 15px;
+  }
+
+  .learning-search {
+    width: calc(100% - 24px);
+    height: 64px;
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .learning-search input {
+    font-size: 14px;
+  }
+
+  .courses-section {
+    padding: 36px 12px;
+  }
+
+  .courses-heading {
+    height: 42px;
+  }
+
+  .courses-heading h2 {
+    font-size: 24px;
+  }
+
+  .courses-heading a {
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .course-card {
+    height: auto;
+    min-height: 300px;
+    padding: 24px 18px 0;
+  }
+
+  .course-card h3 {
+    height: auto;
+    min-height: 48px;
+    white-space: normal;
+    font-size: 21px;
+  }
+
+  .course-card > p {
+    height: 80px;
+  }
+
+  .course-meta {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 84px;
+    gap: 4px;
+    padding: 8px 0;
+  }
+
+  .course-meta .duration,
+  .course-meta .modules {
+    justify-content: flex-start;
+  }
+
+  .new-courses-copy {
+    gap: 12px;
+    padding-inline: 12px;
+    text-align: center;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 240px) {
+  .topbar {
+    padding-inline: 8px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .bell-button {
+    display: none;
+  }
+
+  .avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hero {
+    min-height: 340px;
+    padding-inline: 8px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .eyebrow {
+    max-width: calc(100vw - 16px);
+    font-size: 8px;
+  }
+
+  .learning-search {
+    width: calc(100% - 16px);
+  }
+
+  .courses-section {
+    padding-inline: 8px;
+  }
+
+  .courses-heading h2 {
+    font-size: 21px;
+  }
+
+  .courses-heading a {
+    max-width: 68px;
+    line-height: 1.2;
+  }
+
+  .course-card {
+    padding-inline: 12px;
+  }
+
+  .course-card h3 {
+    font-size: 18px;
+  }
+
+  .course-card > p {
+    font-size: 13px;
+  }
+
+  .new-courses-copy {
+    font-size: 13px;
+  }
+
+  .new-courses-copy svg {
+    display: none;
   }
 }
