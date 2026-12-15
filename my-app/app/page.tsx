@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import { Suspense } from "react";
 
 function Icon({
   name,
@@ -98,17 +100,19 @@ export default function Home() {
           <button className="bell-button" aria-label="Notifications">
             <Icon name="bell" size={25} />
           </button>
-          <div className="avatar" aria-label="Profile">
-            <svg viewBox="0 0 64 64" role="img" aria-label="Profile avatar">
-              <rect width="64" height="64" rx="32" fill="#f4d9cb" />
-              <path d="M14 64c2-13 10-20 18-20s16 7 18 20" fill="#20252f" />
-              <ellipse cx="32" cy="28" rx="13" ry="16" fill="#d9a486" />
-              <path d="M19 28C18 16 24 9 33 9c10 0 15 7 14 17-4-1-8-5-10-9-3 6-9 9-18 11Z" fill="#28201f" />
-              <path d="M25 29c1 1 3 1 4 0M36 29c1 1 3 1 4 0" stroke="#5d3d32" strokeWidth="1.2" strokeLinecap="round" />
-              <path d="M29 35c2 2 5 2 7 0" fill="none" stroke="#9a5d50" strokeWidth="1.2" strokeLinecap="round" />
-              <path d="M13 64c2-10 7-16 13-19l6 7 6-7c7 3 12 9 13 19" fill="#30343d" />
-            </svg>
-          </div>
+          <Suspense fallback={<div className="auth-loading" aria-label="Loading account" />}>
+            <Show when="signed-out">
+              <SignInButton mode="modal">
+                <button className="auth-button sign-in-button" type="button">Sign in</button>
+              </SignInButton>
+              <SignUpButton mode="modal">
+                <button className="auth-button sign-up-button" type="button">Sign up</button>
+              </SignUpButton>
+            </Show>
+            <Show when="signed-in">
+              <UserButton />
+            </Show>
+          </Suspense>
         </div>
       </header>
 
