@@ -1,6 +1,9 @@
 import Link from "next/link";
-import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
-import { Suspense } from "react";
+import { Show, SignInButton, UserButton } from "@clerk/nextjs";
+import { Suspense, type ReactNode } from "react";
+import { getCourses } from "@/lib/sanity/data";
+import { CourseCard } from "@/components/course-card";
+import type { CourseSummary } from "@/lib/sanity/types";
 
 function Icon({
   name,
@@ -58,32 +61,67 @@ function Logo() {
   );
 }
 
-const courses = [
-  {
-    icon: "next",
-    title: "Next.js for Production",
-    description: "Build scalable, high-performance web applications with Next.js.",
-    level: "Intermediate",
-    duration: "18h 24m",
-    modules: "12 modules",
-  },
-  {
-    icon: "docker",
-    title: "Docker Essentials",
-    description: "Containerize applications and streamline your development workflow.",
-    level: "Beginner",
-    duration: "10h 12m",
-    modules: "8 modules",
-  },
-  {
-    icon: "ts",
-    title: "TypeScript Deep Dive",
-    description: "Go beyond the basics and write safer, more expressive code.",
-    level: "Intermediate",
-    duration: "14h 36m",
-    modules: "10 modules",
-  },
-];
+async function FeaturedCourses() {
+  let courses: CourseSummary[];
+  try {
+    courses = await getCourses();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Sanity content is unavailable.";
+    return (
+      <CoursesSection>
+        <div className="content-state" role="alert">
+          <strong>Courses could not be loaded.</strong>
+          <p>{message}</p>
+        </div>
+      </CoursesSection>
+    );
+  }
+
+  if (courses.length === 0) {
+    return (
+      <CoursesSection>
+        <div className="content-state">
+          <strong>No courses have been published yet.</strong>
+          <p>Seeded documents will appear here after the web app is connected to the private dataset.</p>
+        </div>
+      </CoursesSection>
+    );
+  }
+
+  return (
+    <CoursesSection>
+      <div className="course-grid">
+        {courses.slice(0, 3).map((course) => <CourseCard course={course} key={course._id} />)}
+      </div>
+    </CoursesSection>
+  );
+}
+
+function CoursesSection({ children }: { children: ReactNode }) {
+  return (
+    <section className="courses-section" id="courses">
+      <div className="courses-heading">
+        <h2>All Courses</h2>
+        <Link href="/courses">
+          View all courses
+          <Icon name="arrow" size={17} />
+        </Link>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function CoursesLoading() {
+  return (
+    <CoursesSection>
+      <div className="content-state" role="status" aria-live="polite">
+        <strong>Loading courses</strong>
+        <p>Connecting to the Vertex learning library.</p>
+      </div>
+    </CoursesSection>
+  );
+}
 
 export default function Home() {
   return (
@@ -103,11 +141,13 @@ export default function Home() {
           <Suspense fallback={<div className="auth-loading" aria-label="Loading account" />}>
             <Show when="signed-out">
               <SignInButton mode="modal">
-                <button className="auth-button sign-in-button" type="button">Sign in</button>
+                <button className="account-avatar" type="button" aria-label="Sign in">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="3.2" />
+                    <path d="M5.5 20c.5-3.5 2.8-5.3 6.5-5.3s6 1.8 6.5 5.3" />
+                  </svg>
+                </button>
               </SignInButton>
-              <SignUpButton mode="modal">
-                <button className="auth-button sign-up-button" type="button">Sign up</button>
-              </SignUpButton>
             </Show>
             <Show when="signed-in">
               <UserButton />
@@ -132,77 +172,22 @@ export default function Home() {
           Explore Courses
           <Icon name="arrow" size={22} />
         </Link>
+        <form className="learning-search" role="search" action="/search">
+          <Icon name="search" size={30} />
+          <input
+            name="q"
+            aria-label="Ask about your learning"
+            placeholder="Ask anything about your learning..."
+          />
+          <button type="submit" aria-label="Search">
+            <span>⌘</span> K
+          </button>
+        </form>
       </section>
 
-      <form className="learning-search" role="search">
-        <Icon name="search" size={30} />
-        <input
-          aria-label="Ask about your learning"
-          placeholder="Ask anything about your learning..."
-        />
-        <button type="button" aria-label="Search shortcut">
-          <span>⌘</span> K
-        </button>
-      </form>
-
-      <section className="courses-section" id="courses">
-        <div className="courses-heading">
-          <h2>All Courses</h2>
-          <Link href="#courses">
-            View all courses
-            <Icon name="arrow" size={17} />
-          </Link>
-        </div>
-
-        <div className="course-grid">
-          {courses.map((course) => (
-            <article className="course-card" key={course.title}>
-              <div className="course-icon" aria-hidden="true">
-                {course.icon === "next" && <span className="next-logo">N</span>}
-                {course.icon === "docker" && (
-                  <svg className="docker-logo" viewBox="0 0 88 64">
-                    <path d="M5 36c5 14 16 21 31 21 20 0 32-9 38-25h-9c-1-7-5-12-12-15 1 7-2 12-7 15H5Z" fill="#48a8d8" stroke="#111" strokeWidth="2" />
-                    <g fill="#48a8d8" stroke="#111" strokeWidth="1.5">
-                      <rect x="13" y="26" width="8" height="8" /><rect x="23" y="26" width="8" height="8" />
-                      <rect x="33" y="26" width="8" height="8" /><rect x="43" y="26" width="8" height="8" />
-                      <rect x="23" y="16" width="8" height="8" /><rect x="33" y="16" width="8" height="8" />
-                      <rect x="43" y="16" width="8" height="8" /><rect x="33" y="6" width="8" height="8" />
-                    </g>
-                    <path d="M77 30c4 0 7 3 7 7" fill="none" stroke="#111" strokeWidth="2" />
-                  </svg>
-                )}
-                {course.icon === "ts" && <span className="ts-logo">TS</span>}
-              </div>
-              <h3>{course.title}</h3>
-              <p>{course.description}</p>
-              <div className="course-meta">
-                <span className="level">
-                  <svg viewBox="0 0 18 18" aria-hidden="true">
-                    <rect x="2" y="12" width="2" height="4" rx="1" fill="currentColor" />
-                    <rect x="7" y="8" width="2" height="8" rx="1" fill="currentColor" />
-                    <rect x="12" y="4" width="2" height="12" rx="1" fill="currentColor" />
-                  </svg>
-                  {course.level}
-                </span>
-                <span className="duration">
-                  <svg viewBox="0 0 18 18" aria-hidden="true">
-                    <circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" strokeWidth="1.3" />
-                    <path d="M9 5v4l3 2" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-                  </svg>
-                  {course.duration}
-                </span>
-                <span className="modules">
-                  <svg viewBox="0 0 18 18" aria-hidden="true">
-                    <rect x="4" y="2.5" width="10" height="13" rx="1" fill="none" stroke="currentColor" strokeWidth="1.3" />
-                    <path d="M7 6h4M7 9h4" stroke="currentColor" strokeWidth="1.2" />
-                  </svg>
-                  {course.modules}
-                </span>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Suspense fallback={<CoursesLoading />}>
+        <FeaturedCourses />
+      </Suspense>
 
       <section className="new-courses">
         <div className="new-courses-copy">
