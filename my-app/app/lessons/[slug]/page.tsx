@@ -5,6 +5,7 @@ import { CourseBookmark } from "@/components/course-bookmark";
 import { CourseHeader } from "@/components/course-header";
 import { CourseRefreshButton } from "@/components/course-refresh-button";
 import { LessonOutline, LessonTabs } from "@/components/lesson-ui";
+import { LessonProgressTracker } from "@/components/progress-ring";
 import { formatDuration } from "@/lib/format-duration";
 import { getCourseBySlug, getLessonBySlug } from "@/lib/sanity/data";
 import type { CourseDetail, LessonDetail } from "@/lib/sanity/types";
@@ -200,6 +201,9 @@ async function LessonContent({ params, searchParams }: LessonPageProps) {
 
   return (
     <>
+      {course ? (
+        <LessonProgressTracker courseId={course._id} lessonId={lesson._id} />
+      ) : null}
       <div className="lesson-layout">
         <LessonOutline
           course={course}

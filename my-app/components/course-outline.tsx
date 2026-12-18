@@ -5,6 +5,7 @@ import posthog from "posthog-js";
 import { useState } from "react";
 import { formatDuration } from "@/lib/format-duration";
 import type { CourseDetail } from "@/lib/sanity/types";
+import { ProgressRing } from "@/components/progress-ring";
 
 type CourseModule = CourseDetail["modules"][number];
 
@@ -15,7 +16,13 @@ function getModuleDuration(module: CourseModule) {
   );
 }
 
-export function CourseOutline({modules}: {modules: CourseModule[]}) {
+export function CourseOutline({
+  modules,
+  courseId,
+}: {
+  modules: CourseModule[];
+  courseId: string;
+}) {
   const [showAll, setShowAll] = useState(false);
   const visibleModules = showAll ? modules : modules.slice(0, 6);
 
@@ -52,6 +59,12 @@ export function CourseOutline({modules}: {modules: CourseModule[]}) {
                 {duration > 0 ? (
                   <span className="course-module-duration">{formatDuration(duration)}</span>
                 ) : null}
+                <ProgressRing
+                  courseId={courseId}
+                  lessonIds={lessons.map((lesson) => lesson._id)}
+                  size={44}
+                  label={`Module ${moduleIndex + 1} progress`}
+                />
                 <svg className="course-module-chevron" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m6 9 6 6 6-6" />
                 </svg>

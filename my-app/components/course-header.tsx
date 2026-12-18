@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Show, SignInButton, UserButton } from "@clerk/nextjs";
 import { Suspense } from "react";
+import { HeaderBookmarks } from "@/components/header-bookmarks";
 
 export function CourseHeader() {
   return (
@@ -35,6 +36,9 @@ export function CourseHeader() {
             <path d="M10 21h4" />
           </svg>
         </button>
+        <Suspense fallback={<div className="header-bookmark-loading" aria-label="Loading bookmarks" />}>
+          <HeaderBookmarks />
+        </Suspense>
         <Suspense fallback={<div className="auth-loading" aria-label="Loading account" />}>
           <Show when="signed-out">
             <SignInButton mode="modal">

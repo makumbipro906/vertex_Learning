@@ -117,6 +117,58 @@ input:focus-visible {
   gap: 24px;
 }
 
+.header-bookmark-button,
+.header-bookmark-loading {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #334155;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.header-bookmark-button:hover {
+  background: #f1eee9;
+}
+
+.header-bookmark-button svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+
+.header-bookmark-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--page);
+  border-radius: 999px;
+  padding: 0 4px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.header-bookmark-loading {
+  background: #eef1f4;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
 .account-avatar {
   width: 44px;
   height: 44px;
@@ -345,11 +397,61 @@ input:focus-visible {
 
 .course-card {
   height: 374px;
+  position: relative;
   border: 1px solid var(--warm-border);
   border-radius: 11px;
   background: #fff;
   padding: 34px 27px 0;
   box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05);
+}
+
+.progress-ring {
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink);
+}
+
+.progress-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-ring-track,
+.progress-ring-value {
+  fill: none;
+  stroke-width: 4;
+}
+
+.progress-ring-track {
+  stroke: var(--line);
+}
+
+.progress-ring-value {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 300ms ease;
+}
+
+.progress-ring > span {
+  position: relative;
+  z-index: 1;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.course-card > .progress-ring {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(15 23 42 / 8%);
 }
 
 .course-card {
@@ -1470,9 +1572,24 @@ input:focus-visible {
   line-height: 1.08;
 }
 
-.course-summary {
+.course-description {
   max-width: 650px;
-  margin: 16px 0 0;
+  margin-top: 16px;
+}
+
+.course-description h2 {
+  margin: 0;
+  color: var(--focus);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.course-summary {
+  max-width: 60ch;
+  margin: 6px 0 0;
   color: var(--slate);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 18px;
@@ -1736,7 +1853,7 @@ input:focus-visible {
 .course-module-toggle {
   display: grid;
   min-height: 60px;
-  grid-template-columns: 42px minmax(0, 1fr) max-content 22px;
+  grid-template-columns: 42px minmax(0, 1fr) max-content 44px 22px;
   align-items: center;
   gap: 16px;
   padding: 10px 18px;
@@ -1914,7 +2031,7 @@ input:focus-visible {
   left: 50%;
   display: grid;
   width: min(1120px, calc(100vw - 88px));
-  grid-template-columns: 118px minmax(100px, 1fr) max-content;
+  grid-template-columns: 118px 58px minmax(0, 1fr);
   align-items: center;
   gap: 24px;
   transform: translateX(-50%);
@@ -1924,6 +2041,14 @@ input:focus-visible {
   background: rgb(255 255 255 / 96%);
   box-shadow: 0 6px 24px rgb(17 24 39 / 10%);
   backdrop-filter: blur(12px);
+}
+
+.course-progress-bar .progress-ring {
+  justify-self: start;
+}
+
+.course-progress-bar > .course-primary-action {
+  justify-self: end;
 }
 
 .course-progress-copy {
@@ -2137,7 +2262,7 @@ input:focus-visible {
   }
 
   .course-module-toggle {
-    grid-template-columns: 38px minmax(0, 1fr) 20px;
+    grid-template-columns: 38px minmax(0, 1fr) 44px 20px;
     gap: 12px;
     padding: 10px 12px;
   }
@@ -2154,8 +2279,13 @@ input:focus-visible {
   }
 
   .course-module-chevron {
-    grid-column: 3;
+    grid-column: 4;
     grid-row: 1 / span 2;
+  }
+
+  .course-module-toggle > .progress-ring {
+    grid-column: 3;
+    grid-row: 1;
   }
 
   .course-module-copy {
@@ -2198,14 +2328,9 @@ input:focus-visible {
   .course-progress-bar {
     bottom: max(8px, env(safe-area-inset-bottom));
     width: calc(100vw - 24px);
-    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-columns: minmax(0, 1fr) 58px max-content;
     gap: 8px 12px;
     padding: 10px 12px;
-  }
-
-  .course-progress-bar progress {
-    grid-column: 1 / -1;
-    grid-row: 2;
   }
 
   .course-progress-copy {
@@ -2330,7 +2455,7 @@ input:focus-visible {
 
 .lesson-course-card {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-columns: 56px minmax(0, 1fr) 52px;
   gap: 12px;
   align-items: center;
   padding: 14px 18px 18px;

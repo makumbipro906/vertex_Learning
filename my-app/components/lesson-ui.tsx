@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { formatDuration } from "@/lib/format-duration";
 import type { CourseDetail, LessonDetail } from "@/lib/sanity/types";
+import { ProgressRing } from "@/components/progress-ring";
 
 type CourseModule = CourseDetail["modules"][number];
 type CourseLesson = NonNullable<CourseModule["lessons"][number]>;
@@ -46,6 +47,9 @@ export function LessonOutline({
 
   const activeModuleIndex = course.modules.findIndex((module) =>
     module.lessons.some((lesson) => lesson?._id === currentLessonId),
+  );
+  const lessonIds = course.modules.flatMap((module) =>
+    module.lessons.flatMap((lesson) => lesson ? [lesson._id] : []),
   );
   const coverImageUrl = course.coverImage?.asset?.url;
 
@@ -96,13 +100,14 @@ export function LessonOutline({
             <Link href={`/courses/${course.slug}`} className="lesson-course-title">
               {course.title}
             </Link>
-            <span className="lesson-progress-label">0% complete</span>
-            <progress
-              value={0}
-              max={100}
-              aria-label={`Progress in ${course.title}: 0 percent`}
-            />
+            <span className="lesson-progress-label">Course progress</span>
           </div>
+          <ProgressRing
+            courseId={course._id}
+            lessonIds={lessonIds}
+            size={52}
+            label={`${course.title} progress`}
+          />
         </div>
 
         <div className="lesson-outline-list">
