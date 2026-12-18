@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CourseSummary } from "@/lib/sanity/types";
 import { formatDuration } from "@/lib/format-duration";
+import { ProgressRing } from "@/components/progress-ring";
 
 function CourseIcon({ course }: { course: CourseSummary }) {
   const title = course.title.toLowerCase();
@@ -56,6 +57,7 @@ function CourseMetaIcon({ kind }: { kind: "level" | "duration" | "modules" }) {
 export function CourseCard({ course }: { course: CourseSummary }) {
   return (
     <Link className="course-card" href={`/courses/${course.slug}`}>
+      <ProgressRing courseId={course._id} size={54} label={`${course.title} progress`} />
       <div className="course-icon" aria-hidden="true">
         <CourseIcon course={course} />
       </div>

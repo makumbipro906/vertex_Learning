@@ -7,6 +7,7 @@ import {CourseBookmark} from "@/components/course-bookmark";
 import {CourseHeader} from "@/components/course-header";
 import {CourseOutline} from "@/components/course-outline";
 import {CourseRefreshButton} from "@/components/course-refresh-button";
+import {ProgressRing} from "@/components/progress-ring";
 import {formatDuration} from "@/lib/format-duration";
 import {getCourseBySlug} from "@/lib/sanity/data";
 
@@ -240,7 +241,12 @@ async function CourseContent({params}: CoursePageProps) {
           <div className="course-hero-copy">
             {course.isPopular ? <span className="course-popular">Popular</span> : null}
             <h1 id="course-title">{course.title}</h1>
-            {course.summary ? <p className="course-summary">{course.summary}</p> : null}
+            {course.summary ? (
+              <section className="course-description" aria-labelledby="course-description-title">
+                <h2 id="course-description-title">Course overview</h2>
+                <p className="course-summary">{course.summary}</p>
+              </section>
+            ) : null}
 
             <ul className="course-stats" aria-label="Course details">
               <li>
@@ -304,16 +310,23 @@ async function CourseContent({params}: CoursePageProps) {
               {totalDuration ? <><span aria-hidden="true"> · </span>{totalDuration}</> : null}
             </p>
           </div>
-          <CourseOutline modules={course.modules} />
+          <CourseOutline modules={course.modules} courseId={course._id} />
         </section>
       </div>
 
       <aside className="course-progress-bar" id="learning" aria-label="Course progress">
         <div className="course-progress-copy">
           <span>Your Progress</span>
-          <strong>0% <span>complete</span></strong>
+          <strong>Course completion</strong>
         </div>
-        <progress value={0} max={100} aria-label="Course progress: 0 percent" />
+        <ProgressRing
+          courseId={course._id}
+          lessonIds={course.modules.flatMap((module) =>
+            module.lessons.flatMap((lesson) => lesson ? [lesson._id] : []),
+          )}
+          size={58}
+          label="Course progress"
+        />
         <StartLearningAction href={firstLessonHref} className="course-primary-action" />
       </aside>
       <script

@@ -117,6 +117,58 @@ input:focus-visible {
   gap: 24px;
 }
 
+.header-bookmark-button,
+.header-bookmark-loading {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #334155;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.header-bookmark-button:hover {
+  background: #f1eee9;
+}
+
+.header-bookmark-button svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+
+.header-bookmark-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--page);
+  border-radius: 999px;
+  padding: 0 4px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.header-bookmark-loading {
+  background: #eef1f4;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
 .account-avatar {
   width: 44px;
   height: 44px;
@@ -345,11 +397,61 @@ input:focus-visible {
 
 .course-card {
   height: 374px;
+  position: relative;
   border: 1px solid var(--warm-border);
   border-radius: 11px;
   background: #fff;
   padding: 34px 27px 0;
   box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05);
+}
+
+.progress-ring {
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink);
+}
+
+.progress-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-ring-track,
+.progress-ring-value {
+  fill: none;
+  stroke-width: 4;
+}
+
+.progress-ring-track {
+  stroke: var(--line);
+}
+
+.progress-ring-value {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 300ms ease;
+}
+
+.progress-ring > span {
+  position: relative;
+  z-index: 1;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.course-card > .progress-ring {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(15 23 42 / 8%);
 }
 
 .course-card {
@@ -1470,9 +1572,24 @@ input:focus-visible {
   line-height: 1.08;
 }
 
-.course-summary {
+.course-description {
   max-width: 650px;
-  margin: 16px 0 0;
+  margin-top: 16px;
+}
+
+.course-description h2 {
+  margin: 0;
+  color: var(--focus);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.course-summary {
+  max-width: 60ch;
+  margin: 6px 0 0;
   color: var(--slate);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 18px;
@@ -1736,7 +1853,7 @@ input:focus-visible {
 .course-module-toggle {
   display: grid;
   min-height: 60px;
-  grid-template-columns: 42px minmax(0, 1fr) max-content 22px;
+  grid-template-columns: 42px minmax(0, 1fr) max-content 44px 22px;
   align-items: center;
   gap: 16px;
   padding: 10px 18px;
@@ -1914,7 +2031,7 @@ input:focus-visible {
   left: 50%;
   display: grid;
   width: min(1120px, calc(100vw - 88px));
-  grid-template-columns: 118px minmax(100px, 1fr) max-content;
+  grid-template-columns: 118px 58px minmax(0, 1fr);
   align-items: center;
   gap: 24px;
   transform: translateX(-50%);
@@ -1924,6 +2041,14 @@ input:focus-visible {
   background: rgb(255 255 255 / 96%);
   box-shadow: 0 6px 24px rgb(17 24 39 / 10%);
   backdrop-filter: blur(12px);
+}
+
+.course-progress-bar .progress-ring {
+  justify-self: start;
+}
+
+.course-progress-bar > .course-primary-action {
+  justify-self: end;
 }
 
 .course-progress-copy {
@@ -2137,7 +2262,7 @@ input:focus-visible {
   }
 
   .course-module-toggle {
-    grid-template-columns: 38px minmax(0, 1fr) 20px;
+    grid-template-columns: 38px minmax(0, 1fr) 44px 20px;
     gap: 12px;
     padding: 10px 12px;
   }
@@ -2154,8 +2279,13 @@ input:focus-visible {
   }
 
   .course-module-chevron {
-    grid-column: 3;
+    grid-column: 4;
     grid-row: 1 / span 2;
+  }
+
+  .course-module-toggle > .progress-ring {
+    grid-column: 3;
+    grid-row: 1;
   }
 
   .course-module-copy {
@@ -2198,14 +2328,9 @@ input:focus-visible {
   .course-progress-bar {
     bottom: max(8px, env(safe-area-inset-bottom));
     width: calc(100vw - 24px);
-    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-columns: minmax(0, 1fr) 58px max-content;
     gap: 8px 12px;
     padding: 10px 12px;
-  }
-
-  .course-progress-bar progress {
-    grid-column: 1 / -1;
-    grid-row: 2;
   }
 
   .course-progress-copy {
@@ -2260,6 +2385,1119 @@ input:focus-visible {
   .course-show-modules svg,
   .course-loading-cover,
   .course-loading-copy div {
+    animation: none;
+    transition: none;
+  }
+}
+
+.lesson-shell {
+  --lesson-sidebar-width: 264px;
+  --lesson-content-gutter: clamp(24px, 3.5vw, 36px);
+  --lesson-accent-ink: #b94b2d;
+  --lesson-deep-ink: #58321f;
+  --lesson-muted-ink: #795b4b;
+  --lesson-soft-ink: #5e4b40;
+  --lesson-icon-ink: #8d5c42;
+  --lesson-border-strong: #b89a88;
+  --lesson-warm-tint: #fff8f4;
+  --lesson-warm-highlight: #fff2ec;
+  --lesson-muted-surface: #f7eee9;
+  --lesson-neutral-surface: #f7f3ef;
+  --lesson-loading-surface: #f4eeea;
+  --lesson-video-canvas: #111;
+  overflow: visible;
+}
+
+.lesson-shell .topbar {
+  height: 86px;
+}
+
+.lesson-layout {
+  display: grid;
+  grid-template-columns: var(--lesson-sidebar-width) minmax(0, 1fr);
+  min-height: calc(100vh - 86px);
+}
+
+.lesson-sidebar {
+  min-width: 0;
+  border-right: 1px solid var(--warm-border);
+  background: var(--page-surface);
+}
+
+.lesson-sidebar-content {
+  position: sticky;
+  top: 0;
+  max-height: calc(100vh - 86px);
+  overflow-y: auto;
+  scrollbar-color: var(--warm-border) transparent;
+  scrollbar-width: thin;
+}
+
+.lesson-sidebar-toggle {
+  display: none;
+}
+
+.lesson-sidebar-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 22px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lesson-sidebar-back::before {
+  content: "←";
+  margin-right: 10px;
+  font-size: 17px;
+}
+
+.lesson-course-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 52px;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 18px 18px;
+  border-bottom: 1px solid var(--warm-border);
+}
+
+.lesson-course-cover {
+  position: relative;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--lesson-muted-surface);
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.lesson-course-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lesson-course-copy {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.lesson-course-title {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+}
+
+.lesson-progress-label {
+  color: var(--slate);
+  font-size: 11px;
+}
+
+.lesson-course-copy progress {
+  width: min(100%, 88px);
+  height: 4px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 99px;
+  appearance: none;
+  background: var(--warm-border);
+}
+
+.lesson-course-copy progress::-webkit-progress-bar {
+  border-radius: 99px;
+  background: var(--warm-border);
+}
+
+.lesson-course-copy progress::-webkit-progress-value {
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+.lesson-course-copy progress::-moz-progress-bar {
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+.lesson-outline-list {
+  display: grid;
+}
+
+.lesson-outline-module {
+  border-bottom: 1px solid var(--warm-border);
+}
+
+.lesson-outline-module > summary {
+  display: grid;
+  min-height: 68px;
+  grid-template-columns: 30px minmax(0, 1fr) 18px;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.lesson-outline-module > summary::-webkit-details-marker {
+  display: none;
+}
+
+.lesson-outline-module > summary:focus-visible,
+.lesson-outline-lessons a:focus-visible,
+.lesson-sidebar-toggle:focus-visible,
+.lesson-tabs button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.lesson-module-number {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid var(--warm-border);
+  border-radius: 50%;
+  color: var(--lesson-deep-ink);
+  font-size: 12px;
+}
+
+.lesson-outline-module.is-active > summary .lesson-module-number {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--page-surface);
+}
+
+.lesson-module-copy {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.lesson-module-title {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.lesson-module-duration,
+.lesson-outline-lesson-duration {
+  color: var(--slate);
+  font-size: 11px;
+}
+
+.lesson-module-chevron {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--lesson-icon-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+  transition: transform 160ms ease;
+}
+
+.lesson-outline-module[open] .lesson-module-chevron {
+  transform: rotate(180deg);
+}
+
+.lesson-outline-module.is-active > summary {
+  background: var(--lesson-warm-tint);
+}
+
+.lesson-outline-lessons {
+  display: grid;
+  gap: 0;
+  margin: 0 0 12px 30px;
+  padding: 0 0 0 13px;
+  border-left: 1px solid var(--warm-border);
+  list-style: none;
+}
+
+.lesson-outline-lessons li {
+  position: relative;
+}
+
+.lesson-outline-lessons a {
+  display: grid;
+  min-height: 52px;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 11px;
+  align-items: start;
+  padding: 8px 12px 8px 0;
+}
+
+.lesson-outline-marker {
+  display: grid;
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  place-items: center;
+  border: 1px solid var(--lesson-border-strong);
+  border-radius: 50%;
+  background: var(--page-surface);
+}
+
+.lesson-outline-marker svg {
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+  fill: var(--accent);
+  stroke: var(--page-surface);
+  stroke-width: 1;
+}
+
+.lesson-outline-lessons li.is-current .lesson-outline-marker {
+  width: 18px;
+  height: 18px;
+  margin-top: 0;
+  margin-left: -5px;
+  border: 0;
+  background: transparent;
+}
+
+.lesson-outline-lesson-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.lesson-outline-lesson-title {
+  color: var(--slate);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.lesson-outline-lessons li.is-current .lesson-outline-lesson-title {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.lesson-outline-now-playing {
+  color: var(--accent);
+  font-size: 11px;
+}
+
+.lesson-outline-empty,
+.lesson-sidebar-empty p {
+  margin: 0;
+  padding: 8px 20px 20px;
+  color: var(--slate);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.lesson-sidebar-empty {
+  padding-bottom: 20px;
+}
+
+.lesson-main {
+  min-width: 0;
+  padding: 30px var(--lesson-content-gutter) 48px;
+}
+
+.lesson-breadcrumbs {
+  margin-bottom: 34px;
+  color: var(--lesson-muted-ink);
+  font-size: 12px;
+}
+
+.lesson-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-breadcrumbs li {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.lesson-breadcrumbs li + li::before {
+  content: "›";
+  color: var(--lesson-icon-ink);
+  font-size: 18px;
+}
+
+.lesson-breadcrumbs a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lesson-breadcrumbs [aria-current="page"] {
+  overflow: hidden;
+  color: var(--lesson-soft-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lesson-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+  margin: 0 0 20px;
+}
+
+.lesson-heading-copy {
+  min-width: 0;
+}
+
+.lesson-number,
+.lesson-preview-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  margin: 0 8px 8px 0;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--lesson-warm-highlight);
+  color: var(--lesson-accent-ink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.lesson-preview-label {
+  background: var(--lesson-neutral-surface);
+  color: var(--lesson-muted-ink);
+}
+
+.lesson-heading h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 4vw, 46px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  line-height: 1.12;
+}
+
+.lesson-heading-copy > p {
+  display: -webkit-box;
+  max-width: 680px;
+  overflow: hidden;
+  margin: 12px 0 0;
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 1.8;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.lesson-heading-action {
+  flex: 0 0 auto;
+  padding-top: 18px;
+}
+
+.lesson-heading-action .course-bookmark-wrap {
+  margin: 0;
+}
+
+.lesson-heading-action .course-bookmark-button {
+  position: relative;
+  display: grid;
+  width: 44px;
+  min-height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--warm-border);
+  border-radius: 9px;
+  background: var(--page-surface);
+  color: var(--lesson-icon-ink);
+}
+
+.lesson-heading-action .course-bookmark-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--lesson-warm-tint);
+}
+
+.lesson-heading-action .course-bookmark-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lesson-heading-action .course-bookmark-button span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.lesson-heading-action .course-bookmark-error,
+.lesson-heading-action .course-bookmark-unavailable {
+  max-width: 190px;
+  font-size: 11px;
+}
+
+.lesson-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+  margin: 18px 0 26px;
+  padding: 0;
+  color: var(--slate);
+  font-size: 12px;
+  list-style: none;
+}
+
+.lesson-stats li {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.lesson-stats svg {
+  width: 18px;
+  height: 18px;
+  color: var(--lesson-icon-ink);
+}
+
+.lesson-video {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: var(--lesson-video-canvas);
+}
+
+.lesson-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.lesson-video-fallback {
+  display: grid;
+  height: 100%;
+  min-height: 220px;
+  place-items: center;
+  padding: 24px;
+  color: var(--page-surface);
+  font-size: 14px;
+  text-align: center;
+}
+
+.lesson-material {
+  margin-top: 26px;
+}
+
+.lesson-tabs {
+  display: flex;
+  gap: 30px;
+  border-bottom: 1px solid var(--warm-border);
+}
+
+.lesson-tabs button {
+  position: relative;
+  min-height: 44px;
+  padding: 8px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--slate);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.lesson-tabs button[aria-selected="true"] {
+  color: var(--lesson-accent-ink);
+  font-weight: 700;
+}
+
+.lesson-tabs button[aria-selected="true"]::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  content: "";
+}
+
+.lesson-tab-panel {
+  padding: 26px 18px 12px;
+}
+
+.lesson-tab-panel[hidden] {
+  display: none;
+}
+
+.lesson-tab-panel h2 {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.lesson-overview p,
+.lesson-notes-panel p,
+.lesson-key-points li,
+.lesson-pro-tip p,
+.lesson-resource-copy > span {
+  color: var(--slate);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.lesson-overview p,
+.lesson-notes-panel p {
+  margin: 0 0 14px;
+}
+
+.lesson-key-points {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--warm-border);
+}
+
+.lesson-key-points h2 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lesson-key-points ul {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-key-points li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.lesson-key-points li svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.lesson-pro-tip {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid var(--warm-border);
+  border-radius: 9px;
+  background: var(--lesson-warm-tint);
+}
+
+.lesson-pro-tip > svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.lesson-pro-tip h2 {
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+.lesson-pro-tip p {
+  margin: 0;
+}
+
+.lesson-resources {
+  margin: 22px -10px 0;
+  padding: 18px 10px 0;
+  border-top: 1px solid var(--warm-border);
+}
+
+.lesson-resources ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-resources a {
+  display: grid;
+  min-height: 90px;
+  grid-template-columns: 28px minmax(0, 1fr) 14px;
+  gap: 8px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid var(--warm-border);
+  border-radius: 9px;
+  background: var(--page-surface);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.lesson-resources a:hover {
+  border-color: var(--accent);
+  background: var(--lesson-warm-tint);
+}
+
+.lesson-resource-icon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--lesson-muted-surface);
+  color: var(--lesson-icon-ink);
+}
+
+.lesson-resource-icon svg,
+.lesson-resource-external {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.lesson-resource-copy {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.lesson-resource-copy strong {
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.lesson-resource-copy > span {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.lesson-resource-external {
+  margin-top: 5px;
+  color: var(--lesson-icon-ink);
+}
+
+.lesson-empty-content {
+  margin: 0;
+  color: var(--slate);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.lesson-navigation {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  min-height: 88px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--warm-border);
+  background: var(--page-surface);
+}
+
+.lesson-navigation-link {
+  display: flex;
+  min-width: 0;
+  gap: 16px;
+  align-items: center;
+}
+
+.lesson-navigation-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.lesson-navigation-copy {
+  display: grid;
+  max-width: 220px;
+  gap: 4px;
+  color: var(--slate);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.lesson-navigation-copy span:first-child {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.lesson-navigation-copy span + span {
+  color: var(--slate);
+}
+
+.lesson-navigation-button {
+  display: inline-flex;
+  min-height: 44px;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid var(--warm-border);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lesson-navigation-button svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.lesson-navigation-next .lesson-navigation-button {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--page-surface);
+}
+
+.lesson-navigation-placeholder {
+  color: var(--slate);
+  font-size: 12px;
+}
+
+.lesson-state {
+  width: min(700px, calc(100% - 48px));
+  min-height: 55vh;
+  margin: 48px auto;
+  padding: 36px;
+  border: 1px solid var(--warm-border);
+  border-radius: 14px;
+  background: var(--page-surface);
+}
+
+.lesson-state h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 5vw, 44px);
+}
+
+.lesson-state p {
+  color: var(--slate);
+  line-height: 1.7;
+}
+
+.lesson-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.lesson-state-actions button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--page-surface);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.lesson-loading {
+  display: grid;
+  min-height: 70vh;
+  grid-template-columns: var(--lesson-sidebar-width, 264px) minmax(0, 1fr);
+}
+
+.lesson-loading-sidebar {
+  border-right: 1px solid var(--warm-border);
+  background: linear-gradient(180deg, var(--lesson-warm-tint) 0 160px, var(--page-surface) 160px);
+}
+
+.lesson-loading-content {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: 44px var(--lesson-content-gutter, 36px);
+}
+
+.lesson-loading-content div {
+  height: 18px;
+  border-radius: 6px;
+  background: var(--lesson-loading-surface);
+  animation: lesson-loading-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.lesson-loading-content div:first-child {
+  width: 34%;
+}
+
+.lesson-loading-content div:nth-child(2) {
+  width: 70%;
+  height: 42px;
+}
+
+.lesson-loading-content div:nth-child(3) {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  margin-top: 16px;
+}
+
+@keyframes lesson-loading-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 980px) {
+  .lesson-shell {
+    --lesson-sidebar-width: 238px;
+  }
+
+  .lesson-resources ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .lesson-shell .topbar {
+    height: 82px;
+  }
+
+  .lesson-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lesson-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--warm-border);
+  }
+
+  .lesson-sidebar-toggle {
+    display: grid;
+    width: 100%;
+    min-height: 58px;
+    grid-template-columns: minmax(0, 1fr) 20px;
+    gap: 2px 12px;
+    align-items: center;
+    padding: 10px 18px;
+    border: 0;
+    background: var(--page-surface);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .lesson-sidebar-toggle > span:first-child {
+    color: var(--slate);
+    font-size: 11px;
+  }
+
+  .lesson-sidebar-toggle-course {
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lesson-sidebar-toggle svg {
+    width: 18px;
+    height: 18px;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    fill: none;
+    stroke: var(--lesson-icon-ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+    transition: transform 160ms ease;
+  }
+
+  .lesson-sidebar-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  .lesson-sidebar-content {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .lesson-sidebar-content[data-mobile-expanded="false"] {
+    display: none;
+  }
+
+  .lesson-sidebar-back {
+    display: none;
+  }
+
+  .lesson-course-card {
+    padding-inline: 18px;
+  }
+
+  .lesson-outline-list {
+    max-height: 360px;
+    overflow-y: auto;
+  }
+
+  .lesson-main {
+    padding: 24px 18px 36px;
+  }
+
+  .lesson-breadcrumbs {
+    margin-bottom: 24px;
+  }
+
+  .lesson-heading {
+    gap: 12px;
+  }
+
+  .lesson-heading h1 {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+
+  .lesson-heading-copy > p {
+    font-size: 13px;
+  }
+
+  .lesson-stats {
+    gap: 12px 18px;
+    margin: 16px 0 20px;
+  }
+
+  .lesson-resources ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lesson-navigation {
+    position: static;
+    min-height: 72px;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  .lesson-navigation-copy {
+    display: none;
+  }
+
+  .lesson-navigation-link {
+    min-width: 0;
+  }
+
+  .lesson-navigation-button {
+    min-height: 44px;
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+
+  .lesson-navigation-placeholder {
+    font-size: 11px;
+  }
+
+  .lesson-loading {
+    min-height: 60vh;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lesson-loading-sidebar {
+    display: none;
+  }
+
+  .lesson-loading-content {
+    padding: 32px 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .lesson-heading-action {
+    padding-top: 14px;
+  }
+
+  .lesson-heading-action .course-bookmark-button {
+    width: 40px;
+    min-height: 40px;
+  }
+
+  .lesson-breadcrumbs ol {
+    gap: 6px 8px;
+  }
+
+  .lesson-breadcrumbs li {
+    gap: 8px;
+  }
+
+  .lesson-tabs {
+    gap: 22px;
+  }
+
+  .lesson-tab-panel {
+    padding-inline: 4px;
+  }
+
+  .lesson-navigation-button {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .lesson-state {
+    width: calc(100% - 32px);
+    margin: 32px auto;
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-module-chevron,
+  .lesson-sidebar-toggle svg,
+  .lesson-resources a,
+  .lesson-loading-content div {
     animation: none;
     transition: none;
   }

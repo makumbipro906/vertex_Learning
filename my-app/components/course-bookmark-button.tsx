@@ -2,6 +2,7 @@
 
 import posthog from "posthog-js";
 import { useId, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export function CourseBookmarkButton({
   courseId,
@@ -10,6 +11,7 @@ export function CourseBookmarkButton({
   courseId: string;
   initialSaved: boolean;
 }) {
+  const router = useRouter();
   const errorId = useId();
   const [saved, setSaved] = useState(initialSaved);
   const [pending, setPending] = useState(false);
@@ -39,6 +41,7 @@ export function CourseBookmarkButton({
         course_id: courseId,
         saved: nextSaved,
       });
+      router.refresh();
     } catch (err) {
       posthog.capture("course_bookmark_failed", {
         course_id: courseId,

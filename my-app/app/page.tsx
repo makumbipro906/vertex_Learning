@@ -3,6 +3,7 @@ import { Show, SignInButton, UserButton } from "@clerk/nextjs";
 import { Suspense, type ReactNode } from "react";
 import { getCourses } from "@/lib/sanity/data";
 import { CourseCard } from "@/components/course-card";
+import { HeaderBookmarks } from "@/components/header-bookmarks";
 import type { CourseSummary } from "@/lib/sanity/types";
 
 function Icon({
@@ -138,6 +139,9 @@ export default function Home() {
           <button className="bell-button" aria-label="Notifications">
             <Icon name="bell" size={25} />
           </button>
+          <Suspense fallback={<div className="header-bookmark-loading" aria-label="Loading bookmarks" />}>
+            <HeaderBookmarks />
+          </Suspense>
           <Suspense fallback={<div className="auth-loading" aria-label="Loading account" />}>
             <Show when="signed-out">
               <SignInButton mode="modal">
